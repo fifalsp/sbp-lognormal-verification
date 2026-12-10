@@ -1,0 +1,5 @@
+/.lake
+__pycache__/
+*.bin
+rig_lemma411_D.txt
+rig_lemma411_U.txt

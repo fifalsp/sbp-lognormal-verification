@@ -60,3 +60,64 @@ theorem m_mul_rhon_sq_tendsto {κ α Pκ : ℝ} (hκ : 0 < κ) (hP : 0 < Pκ) {m
     rw [hs]
     field_simp
   · congr 1; rw [div_pow]
+
+/-- For `0 ≤ x < 1`: `x(2+x)/(2(1+x)) ≤ artanh x ≤ x(2−x)/(2(1−x))`. -/
+lemma artanh_bounds {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
+    x * (2 + x) / (2 * (1 + x)) ≤ artanh x ∧ artanh x ≤ x * (2 - x) / (2 * (1 - x)) := by
+  have hp : 0 < 1 + x := by linarith
+  have hm : 0 < 1 - x := by linarith
+  have hsplit : artanh x = (Real.log (1 + x) - Real.log (1 - x)) / 2 := by
+    unfold artanh; rw [Real.log_div hp.ne' hm.ne']; ring
+  have l1 : Real.log (1 + x) ≤ x := by have := Real.log_le_sub_one_of_pos hp; linarith
+  have l2 : 1 - (1 + x)⁻¹ ≤ Real.log (1 + x) := Real.one_sub_inv_le_log_of_pos hp
+  have l3 : Real.log (1 - x) ≤ -x := by have := Real.log_le_sub_one_of_pos hm; linarith
+  have l4 : 1 - (1 - x)⁻¹ ≤ Real.log (1 - x) := Real.one_sub_inv_le_log_of_pos hm
+  have e2 : 1 - (1 + x)⁻¹ = x / (1 + x) := by field_simp; ring
+  have e4 : 1 - (1 - x)⁻¹ = -(x / (1 - x)) := by field_simp; ring
+  rw [e2] at l2; rw [e4] at l4
+  constructor
+  · rw [hsplit]
+    have : x * (2 + x) / (2 * (1 + x)) = (x / (1 + x) + x) / 2 := by field_simp; ring
+    rw [this]; linarith
+  · rw [hsplit]
+    have : x * (2 - x) / (2 * (1 - x)) = (x + x / (1 - x)) / 2 := by field_simp; ring
+    rw [this]; linarith
+
+/-- Lemma `l:parity` (iii): if `m ρ² → w` and `ρ → 0`, then `a_n = √m · artanh|ρ| → √w`. -/
+theorem tendsto_an {ρ : ℕ → ℝ} {m : ℕ → ℕ} {w : ℝ}
+    (h : Tendsto (fun k => (m k : ℝ) * ρ k ^ 2) atTop (𝓝 w))
+    (h0 : Tendsto ρ atTop (𝓝 0)) :
+    Tendsto (fun k => Real.sqrt (m k) * artanh |ρ k|) atTop (𝓝 (Real.sqrt w)) := by
+  set x : ℕ → ℝ := fun k => |ρ k| with hxdef
+  have hx : Tendsto x atTop (𝓝 0) := by simpa using h0.abs
+  have hs : Tendsto (fun k => Real.sqrt (m k) * x k) atTop (𝓝 (Real.sqrt w)) := by
+    have := (Real.continuous_sqrt.tendsto w).comp h
+    refine this.congr' (Eventually.of_forall fun k => ?_)
+    simp only [Function.comp, hxdef]
+    rw [Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq_eq_abs]
+  have hlo : Tendsto (fun k => Real.sqrt (m k) * x k * ((2 + x k) / (2 * (1 + x k)))) atTop
+      (𝓝 (Real.sqrt w * ((2 + 0) / (2 * (1 + 0))))) :=
+    hs.mul ((tendsto_const_nhds.add hx).div (tendsto_const_nhds.mul (tendsto_const_nhds.add hx))
+      (by norm_num))
+  have hhi : Tendsto (fun k => Real.sqrt (m k) * x k * ((2 - x k) / (2 * (1 - x k)))) atTop
+      (𝓝 (Real.sqrt w * ((2 - 0) / (2 * (1 - 0))))) :=
+    hs.mul ((tendsto_const_nhds.sub hx).div (tendsto_const_nhds.mul (tendsto_const_nhds.sub hx))
+      (by norm_num))
+  norm_num at hlo hhi
+  have hev : ∀ᶠ k in atTop, x k < 1 := hx.eventually (gt_mem_nhds (by norm_num))
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo hhi ?_ ?_
+  · filter_upwards [hev] with k hk
+    have hb := (artanh_bounds (abs_nonneg (ρ k)) hk).1
+    have hsq := Real.sqrt_nonneg (m k : ℝ)
+    calc Real.sqrt (m k) * x k * ((2 + x k) / (2 * (1 + x k)))
+        = Real.sqrt (m k) * (x k * (2 + x k) / (2 * (1 + x k))) := by ring
+      _ ≤ Real.sqrt (m k) * artanh |ρ k| := mul_le_mul_of_nonneg_left hb hsq
+  · filter_upwards [hev] with k hk
+    have hb := (artanh_bounds (abs_nonneg (ρ k)) hk).2
+    have hsq := Real.sqrt_nonneg (m k : ℝ)
+    calc Real.sqrt (m k) * artanh |ρ k|
+        ≤ Real.sqrt (m k) * (x k * (2 - x k) / (2 * (1 - x k))) :=
+          mul_le_mul_of_nonneg_left hb hsq
+      _ = Real.sqrt (m k) * x k * ((2 - x k) / (2 * (1 - x k))) := by ring
+
+

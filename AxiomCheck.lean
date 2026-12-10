@@ -17,6 +17,7 @@ open SBPParity
 #print axioms Mn_eq_cosh
 #print axioms Mn_ge
 #print axioms tendsto_cn
+#print axioms tendsto_an
 #print axioms Mn_mean
 #print axioms Mn_sq_mean
 #print axioms tendsto_Mn_sq_mean

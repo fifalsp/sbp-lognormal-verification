@@ -31,7 +31,7 @@ It computes rigorous upper bounds for `F_{κ,α_c}(x) − F_{κ,α_c}(1/2)` on t
 | `binom_local_limit`, `sqrt_mul_abs_dn_tendsto` | along even `n`: `√n · \|d_n\| → 2φ(κ)` (from Stirling's formula) | Lemma 4.1(ii) |
 | `m_mul_rhon_sq_tendsto` | along even `n`: if `m/n → α` and `P_{κ,n} → P_κ > 0`, then `m ρ_n² → α (2φ(κ)/P_κ)² = w` | Lemma 4.1(ii) |
 | `Mn_eq_cosh`, `Mn_ge` | `M_n = (1−ρ²)^{m/2} cosh(artanh(ρ) ∑ⱼ πⱼ) ≥ (1−ρ²)^{m/2}` | Lemma 4.1(iii) |
-| `tendsto_cn` | `m ρ² → w`, `ρ → 0` ⇒ `(1−ρ²)^{m/2} → e^{−w/2}` | Lemma 4.1(iii), limit |
+| `tendsto_cn`, `tendsto_an` | `m ρ² → w`, `ρ → 0` ⇒ `c_n = (1−ρ²)^{m/2} → e^{−w/2}` and `a_n = √m artanh\|ρ\| → √w` | Lemma 4.1(iii) |
 | `Mn_mean`, `Mn_sq_mean`, `tendsto_Mn_sq_mean` | for i.i.d. uniform parities: `𝔼M_n = 1`, `𝔼M_n² = ½((1+ρ²)^m + (1−ρ²)^m) → cosh w` | factor `cosh(w)` in the second moment |
 | `gaussid_one`, `gaussid_two` | the two Gaussian identities | Lemma 4.8 |
 | `calM_mean`, `calM_sq_mean` | `𝔼𝓜_w(N′) = 1`, `𝔼𝓜_w(N′)² = cosh w` | Section 2.3 |

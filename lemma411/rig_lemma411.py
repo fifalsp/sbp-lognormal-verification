@@ -1,4 +1,4 @@
-"""Rigorous (interval-arithmetic) verification of Lemma 4.11 (l:hypostep3):
+"""Rigorous (interval-arithmetic) verification of Lemma 4.15 (l:hypostep3; Lemma 4.11 in earlier versions):
       G(k,x) := F_{k,alpha_c}(x) - F_{k,alpha_c}(1/2) < 0   on [0.1,4] x [0.005,0.3],
 on the paper's grid [[0.1,4,0.0005]]_k x [[0.005,0.3,0.0005]]_x.
 
@@ -238,7 +238,7 @@ if __name__ == "__main__":
     print("max over full grid of upper bound U(k,x) >= G(k,x): %.7f at k=%.4f x=%.4f" % maxU_all)
     print("max over cell corners of U: %.7f at k=%.4f x=%.4f" % maxU)
     print("[local constants]   max over cells of U + 0.0005*(log((1-x_j)/x_j) + D_i) = %.7f at k=%.4f x=%.4f" % maxM)
-    print("[two-region]  R0 = [1,1.6]x[0.245,0.3]:")
+    print("[two-region]  earlier choice R0 = [1,1.6]x[0.245,0.3], not used in the paper (see rig_final_numbers.py):")
     print("    max U at corners outside R0 = %.7f at k=%.4f x=%.4f  (need < -0.006)" % maxU_outR0)
     print("    max (U + 0.006) outside R0   = %.7f" % maxM_out[0])
     print("    max (U + 0.0005*(1.13+3)) inside R0 = %.7f at k=%.4f x=%.4f" % maxM_in)

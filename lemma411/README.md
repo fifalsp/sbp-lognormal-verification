@@ -1,4 +1,6 @@
-# Verification code for Lemma 4.11 (`l:hypostep3`)
+# Verification code for Lemma 4.15 (`l:hypostep3`)
+
+Lemma 4.15 in version 3 of the paper (arXiv:2102.13069); it was Lemma 4.11 in the previous versions, hence the file names.
 
 Plain Python 3 (standard library only; tested with Python 3.9+). Runtime about 15 s on 8 cores.
 
@@ -10,12 +12,19 @@ python3 rig_final_numbers.py # prints the numbers quoted in the proof
 Expected output of `rig_final_numbers.py`:
 
 ```
+number of grid points with U > -0.006: 74511 of 4610391
 max U over all grid points: -0.0027855 at k=1.2980 x=0.3000
 max U over grid points outside R0=(0.9,1.8]x[0.2,0.3]: -0.0099082 at k=0.9000 x=0.3000
+max U over grid points inside R0: -0.0027855 at k=1.2980 x=0.3000
 log 4 = 1.386294 <= 1.39 ; max D_i over k_i in (0.9,1.8] = 3.165426 <= 3.17
 inside R0:  max U + 0.0005*(1.39+3.17) = -0.0005055
 outside R0: max U + 0.0005*(6+6)     = -0.0039082
+local constants: max_{cells} U(k_i,x_j) + 0.0005(log((1-x_j)/x_j) + D_i) = -0.0010128 at k=1.3020 x=0.2995
 ```
+
+The first line shows that the bound -0.006 claimed in the previous versions fails at 74511 grid points. The numbers used in the paper are those printed by `rig_final_numbers.py`. The block labelled `[two-region]` that `rig_lemma411.py` prints at the end of its run refers to an earlier, smaller choice of the region R0 and is not used in the paper.
+
+`check_libm.py` compares the libm functions used (`exp`, `sin`, `cos`, `log1p`, `asin`) with 60-digit `Decimal` values on random arguments in the ranges used; on macOS the largest observed error is 0.66 ulp, well inside the widening of about 4.5 ulp.
 
 ## What is computed
 

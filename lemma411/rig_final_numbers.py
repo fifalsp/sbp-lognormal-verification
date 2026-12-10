@@ -1,4 +1,4 @@
-"""Numbers quoted in the proposed corrected proof of Lemma 4.11 (from the rigorous bounds U >= G)."""
+"""Numbers quoted in the proof of Lemma 4.15 (l:hypostep3) in version 3 of the paper (from the rigorous bounds U >= G)."""
 import sys, os, math, array
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 here = os.path.dirname(os.path.abspath(__file__))

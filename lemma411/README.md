@@ -40,3 +40,14 @@ with `P = P_kappa = erf(kappa/sqrt 2)`. This form has no cancellation, even when
 - Every floating-point operation is rounded outward with `math.nextafter`. The results of the libm functions `exp`, `log1p`, `sin`, `cos` and `asin` are widened by a further relative `1e-15` (about 4.5 ulp).
 
 **Caveat.** The enclosure assumes that the platform libm is accurate to within that `1e-15` relative widening. macOS libm is accurate to < 1 ulp. For a proof that does not rely on libm, rerun the same computation with a ball-arithmetic library such as Arb / `python-flint` or `mpmath.iv`. The margins (worst case `-0.0005`) are many orders of magnitude larger than any rounding effect.
+
+## Lemma 4.13 (`l:hypostep2.2`)
+
+`check_lemma413.py` (standard library only, single process, under a second) verifies by interval arithmetic with adaptive bisection, in the same floating-point model as `rig_lemma411.py`:
+
+- (A) the bounds `E_kappa(x) <= 1 + c (x - 1/2)^2` on `x in [0.3, 0.5)` for the nine ranges of kappa in the proof, using `(E_kappa(x) - 1)/(x - 1/2)^2 = int_0^1 (1-v)^2 (g''(sv) + g''(-sv)) dv` with `s = 1 - 2x`;
+- (B) `L(x)(-log P_kappa) < 0.569 exp(-kappa^2/1.4)` for kappa in `[2.2, 4]` and `x in [0.3, 0.5)`.
+
+```
+python3 check_lemma413.py
+```

@@ -8,7 +8,7 @@ Lemma numbers refer to v3. The revision corrects the limit law along even `n`, w
 
 The repository has two parts:
 
-1. `lemma411/`: interval-arithmetic verification of the computer-assisted step, Lemma 4.15 (Lemma 4.11 in v2).
+1. `lemma411/`: interval-arithmetic verification of the computer-assisted steps: Lemma 4.15 (Lemma 4.11 in v2), and, in `check_lemma413.py`, two families of explicit bounds in the proof of Lemma 4.13.
 2. `SBPParity/`: a Lean 4 / Mathlib formalization of the row-parity correction and of most of the remaining argument, with the classical limit theorems that are not in Mathlib stated as hypotheses.
 
 ## 1. Lemma 4.15: interval arithmetic (`lemma411/`)

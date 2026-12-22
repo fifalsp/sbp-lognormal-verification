@@ -23,7 +23,7 @@ It computes rigorous upper bounds for `F_{κ,α_c}(x) − F_{κ,α_c}(1/2)` on t
 
 ## 2. Lean formalization (`SBPParity/`)
 
-The `±1` matrix is modelled exactly: rows are `Fin n → ℤˣ`, and probabilities and (conditional) expectations are normalised finite sums over all matrices. Every theorem below uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, and there is no `sorry`. To check this, run `lake env lean AxiomCheck.lean` after `lake build`. Classical results that are not in Mathlib are stated as explicit hypotheses of the theorems that use them (see the list after the tables).
+The `±1` matrix is modelled exactly: rows are `Fin n → ℤˣ`, and probabilities and (conditional) expectations are normalised finite sums over all matrices. Every theorem below uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, and there is no `sorry`. To check this, run `lake env lean AxiomCheck.lean` after `lake build`. Classical results that are not in Mathlib are stated as explicit hypotheses of the theorems that use them (see the list after the tables). Below, `𝓜_w(z) = e^{−w/2} cosh(√w z)` (`calM` in the code) denotes the limiting parity factor, which the paper writes out in full.
 
 ### 2.1 Row parities (Lemma 4.1, Lemma 4.8)
 
@@ -44,7 +44,7 @@ In Lemma 4.1(iii) the paper writes `a_n Π = √m artanh|ρ_n| · (∑ⱼ πⱼ)
 
 ### 2.2 The pair probability (Lemma 4.7)
 
-The Lean proof does not follow the Stirling/lattice-sum sketch in the paper. It expands the window indicator `f(ε) = 𝟙(|∑εᵢ| ≤ κ√n)` in the Walsh basis: by symmetry its level-`k` coefficients `f̂_k` depend only on `k`, and Parseval's identity gives `q_n(t) = ∑_k f̂_k² K_k(h)` with the Krawtchouk polynomials `K_k`. The top level `k = n` contributes `(−1)^h d_n²`, which is the parity term.
+The Lean proof does not follow the Stirling/lattice-sum argument in the paper. It expands the window indicator `f(ε) = 𝟙(|∑εᵢ| ≤ κ√n)` in the Walsh basis: by symmetry its level-`k` coefficients `f̂_k` depend only on `k`, and Parseval's identity gives `q_n(t) = ∑_k f̂_k² K_k(h)` with the Krawtchouk polynomials `K_k`. The top level `k = n` contributes `(−1)^h d_n²`, which is the parity term.
 
 | Lean theorem | Statement | Paper |
 |---|---|---|
